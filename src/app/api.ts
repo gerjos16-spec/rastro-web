@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { Listing, ListingFilters, ListingSummary, Offer } from "./types";
+import type { Listing, ListingFilters, ListingSummary, NewListing, NewOffer, Offer } from "./types";
 
 export const api = createApi({
   reducerPath: "api",
@@ -30,7 +30,23 @@ export const api = createApi({
       }),
       providesTags: ["Offer"],
     }),
+    // POST /offers. Al invalidar "Offer", las listas de ofertas en pantalla se vuelven a pedir solas
+    createOffer: builder.mutation<Offer, NewOffer>({
+      query: (offer) => ({ url: "/offers", method: "POST", body: offer }),
+      invalidatesTags: ["Offer"],
+    }),
+    // POST /listings. Al invalidar "Listing", el listado se vuelve a pedir y sale el anuncio nuevo
+    createListing: builder.mutation<Listing, NewListing>({
+      query: (listing) => ({ url: "/listings", method: "POST", body: listing }),
+      invalidatesTags: ["Listing"],
+    }),
   }),
 });
 
-export const { useGetListingsQuery, useGetListingQuery, useGetOffersQuery } = api;
+export const {
+  useGetListingsQuery,
+  useGetListingQuery,
+  useGetOffersQuery,
+  useCreateOfferMutation,
+  useCreateListingMutation,
+} = api;
