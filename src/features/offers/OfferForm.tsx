@@ -23,13 +23,11 @@ export function OfferForm({ listingId }: OfferFormProps) {
     }
     setError(null);
     try {
-      // json-server guarda lo que le mandes y no pone nada: le mandamos la oferta completa
+      // El estado, la fecha y el nombre del comprador los pone la API
       await createOffer({
         listingId,
+        buyerId: user.id,
         amount: Number(amount),
-        status: "PENDING",
-        createdAt: new Date().toISOString(),
-        buyer: user, // ya es { id, name }
       }).unwrap(); // unwrap: si la API falla, lanza el error y vamos al catch
       setAmount("");
     } catch (e) {

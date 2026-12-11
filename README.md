@@ -4,16 +4,32 @@ La web de **Rastro**, la app de compraventa de segunda mano: ver anuncios, filtr
 
 Hecha con React, TypeScript, Vite, Redux Toolkit (RTK Query), React Router, React Hook Form y Zod.
 
-## Cómo arrancarla
+## Cómo arrancarla con mi API
+
+Con la API de Rastro (`API-RASTROS`) arrancada en `http://localhost:3000`:
 
 ```bash
 npm install
-cp .env.example .env   # VITE_API_URL=http://localhost:3001
-npm run api            # json-server en http://localhost:3001
+cp .env.example .env   # VITE_API_URL=http://localhost:3000/api
 npm run dev            # la web en http://localhost:5173
 ```
 
+## Cómo arrancarla con json-server (etiqueta `v1-json-server`)
+
+```bash
+git checkout v1-json-server
+npm install
+echo "VITE_API_URL=http://localhost:3001" > .env
+npm run api            # json-server en http://localhost:3001
+npm run dev
+```
+
 Si `db.json` se llena de pruebas: `cp db.initial.json db.json`.
+
+## Publicada
+
+- Web (Netlify): _pendiente_
+- API (Render): _pendiente_
 
 ## Páginas
 
