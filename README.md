@@ -28,8 +28,8 @@ Si `db.json` se llena de pruebas: `cp db.initial.json db.json`.
 
 ## Publicada
 
-- Web (Netlify): _pendiente_
-- API (Render): _pendiente_
+- Web (Netlify): https://rastro-gerson.netlify.app
+- API (Render): https://api-rastro-gerson.onrender.com/api
 
 ## Páginas
 
