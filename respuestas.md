@@ -64,4 +64,4 @@ La web conectada a mi API de Express en local. Primero la pestaña Red, después
 | Sara oferta 6.100 € por el Seat | ✅ La lista pasa a 3 ofertas sin recargar |
 | Publicar como Hugo | ✅ Va a su ficha y sale en el listado |
 | Luis cambia el precio del Seat y Hugo borra su anuncio | ✅ Sin recargar |
-| Recargar en `/listings/...` en Netlify | Pendiente de publicar |
+| Recargar en `/listings/...` en Netlify | ✅ La ficha carga sin 404 (`public/_redirects` devuelve `index.html`) |
